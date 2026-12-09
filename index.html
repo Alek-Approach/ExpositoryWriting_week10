@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 10 Worksheet: Proposals and Reports</title>
+<style>
+:root{--ink:#1A1F36;--navy:#1E2A5E;--tint:#EEF2F8;--gold:#E3AE3A;--goldT:#FBF1DC;--teal:#13736B;--muted:#4A5270;--red:#B5452F;--line:#CBD3E3}
+*{box-sizing:border-box}
+html{font-size:23px} /* 23px ≈ 17pt: the smallest text size on this page */
+body{margin:0;font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#F6F8FC;line-height:1.45}
+h1,h2,h3{font-family:Cambria,Caladea,Georgia,serif;color:var(--navy);line-height:1.2}
+h1{font-size:2rem;margin:.2rem 0 .4rem}
+h2{font-size:1.45rem;margin:0}
+h3{font-size:1.1rem;margin:1.2rem 0 .4rem}
+.top{background:var(--navy);color:#fff;padding:1.4rem 1rem 1.2rem}
+.top h1{color:#fff}
+.wrap{max-width:1000px;margin:0 auto;padding:0 1rem}
+.kicker{color:var(--gold);font-weight:700;letter-spacing:2px;margin:0}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem}
+.who label{color:#fff}
+.who input{background:#fff}
+nav.tabs{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:.5rem;flex-wrap:wrap;padding-top:.5rem;padding-bottom:.5rem;align-items:center}
+nav.tabs a{font-weight:700;color:var(--navy);text-decoration:none;background:var(--tint);padding:.25rem .8rem;border-radius:2rem}
+nav.tabs a:hover{background:var(--goldT)}
+.saved{margin-left:auto;color:var(--teal);font-weight:700}
+.lesson{background:var(--gold);color:var(--navy);font-family:Cambria,Caladea,Georgia,serif;font-weight:700;font-size:1.3rem;padding:.6rem 1rem;border-radius:.6rem;margin:2rem 0 1rem}
+section.part{background:#fff;border:1px solid var(--line);border-radius:.8rem;padding:1.2rem 1.4rem;margin:1rem 0 1.4rem}
+.ph{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:.6rem}
+.num{flex:none;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.time{margin-left:auto;background:var(--goldT);color:var(--navy);font-weight:700;border-radius:2rem;padding:.1rem .8rem}
+.do{background:var(--goldT);border-radius:.6rem;padding:.6rem 1rem;margin:.6rem 0}
+.do b{color:var(--navy)}
+.card{background:var(--tint);border-radius:.6rem;padding:.8rem 1rem;margin:.6rem 0}
+label{display:block;font-weight:700;color:var(--navy);margin:.9rem 0 .3rem}
+.hint{font-weight:400;color:var(--muted)}
+input[type=text],textarea,select{width:100%;font:inherit;color:var(--ink);border:2px solid var(--line);border-radius:.5rem;padding:.45rem .6rem;background:#fff}
+textarea{min-height:5.5rem;resize:vertical}
+textarea.big{min-height:16rem}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--gold);border-color:var(--navy)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.opt{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;color:var(--ink);margin:.35rem 0;cursor:pointer}
+.opt input{width:1.1rem;height:1.1rem;margin-top:.3rem;flex:none}
+table{width:100%;border-collapse:collapse;margin:.5rem 0}
+th{background:var(--navy);color:#fff;text-align:left;padding:.4rem .6rem}
+td{padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:nth-child(even) td{background:var(--tint)}
+td.choice{white-space:nowrap}
+td.choice label{display:inline-flex;gap:.35rem;align-items:center;margin:0 1rem 0 0;font-weight:700;color:var(--ink);cursor:pointer}
+td.choice input{width:1.1rem;height:1.1rem}
+.res{font-weight:700;margin-left:.4rem}
+.ok{color:var(--teal)}.no{color:var(--red)}
+button{font:inherit;font-weight:700;border:0;border-radius:.5rem;padding:.4rem 1rem;cursor:pointer;background:var(--navy);color:#fff}
+button.alt{background:var(--gold);color:var(--navy)}
+button.ghost{background:var(--tint);color:var(--navy)}
+.prompt{background:var(--navy);color:#fff;border-radius:.6rem;padding:.8rem 1rem;margin:.6rem 0}
+.prompt pre{white-space:pre-wrap;font:inherit;margin:.4rem 0 .6rem}
+.prompt b{color:var(--gold)}
+.count{font-weight:700;margin-top:.3rem}
+details{background:var(--tint);border-radius:.6rem;padding:.6rem 1rem;margin:.6rem 0}
+summary{font-weight:700;color:var(--navy);cursor:pointer}
+.quote{font-style:italic}
+.slot{color:var(--teal);font-weight:700}
+.bar{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.4rem 0 2.6rem}
+footer{color:var(--muted);text-align:center;padding:1rem 0 2rem}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.6rem 0 1rem}
+.sc{all:unset;box-sizing:border-box;display:block;cursor:pointer;background:var(--tint);border:3px solid var(--tint);border-radius:.7rem;padding:.8rem 1rem;color:var(--ink);font:inherit;line-height:1.4}
+.sc:hover{border-color:var(--gold)}
+.sc:focus-visible{outline:3px solid var(--gold)}
+.sc.sel{border-color:var(--navy);background:#fff;box-shadow:0 0 0 3px var(--gold)}
+.sc .t{display:flex;align-items:center;gap:.6rem;font-family:Cambria,Caladea,Georgia,serif;font-weight:700;color:var(--navy);font-size:1.1rem}
+.sc .n{flex:none;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--gold);color:var(--navy);display:inline-flex;align-items:center;justify-content:center;font-family:Calibri,Carlito,sans-serif}
+.sc .pick{margin-left:auto;font-family:Calibri,Carlito,sans-serif;color:var(--teal)}
+.sc p{margin:.4rem 0}
+.sc ul{margin:.2rem 0 0;padding-left:1.2rem}
+.sc li{margin:.15rem 0}
+.sc .rd{color:var(--muted)}
+@media (max-width:760px){html{font-size:22px}.grid2,.grid3,.who,.cards{grid-template-columns:1fr}td.choice{white-space:normal}}
+@media print{.sc{break-inside:avoid}.sc:not(.sel){display:none}.cards{grid-template-columns:1fr}nav.tabs,.bar,button,.saved{display:none!important}body{background:#fff}section.part{break-inside:avoid-page;border-color:#999}textarea{border:1px solid #999;min-height:0;height:auto}.top{background:#fff;color:var(--ink)}.top h1,.who label{color:var(--navy)}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <p class="kicker">WEEK 10 · EXPOSITORY WRITING WITH AI</p>
+  <h1>Proposals &amp; Reports: Student Worksheet</h1>
+  <p style="margin:0">Fill in this worksheet during Lesson 1 and Lesson 2. Your answers are saved in this browser automatically.</p>
+  <div class="who">
+    <div><label for="name">Your name</label><input type="text" id="name" data-label="Name"></div>
+    <div><label for="team">Team members (Lesson 1)</label><input type="text" id="team" data-label="Team members"></div>
+  </div>
+</div></header>
+
+<nav class="tabs"><div class="wrap">
+  <a href="#l1">Lesson 1</a><a href="#l2">Lesson 2</a><a href="#save">Save &amp; submit</a>
+  <span class="saved" id="saved" aria-live="polite"></span>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ═════════════ LESSON 1 ═════════════ -->
+<div class="lesson" id="l1">Lesson 1: Structure, team drafting, and AI ethics</div>
+
+<section class="part">
+  <div class="ph"><span class="num">1</span><h2>Warm-up: rank three openings</h2><span class="time">10 min</span></div>
+  <p>Three students wrote to the school director about study space. Read the openings.</p>
+  <div class="card"><b>A.</b> <span class="quote">"Hello. I am writing this proposal because I have an idea. I think many students want a better place to study, so maybe the school can do something about it."</span></div>
+  <div class="card"><b>B.</b> <span class="quote">"In a survey last week, 42 of 60 students said they cannot find a quiet place to study. This proposal recommends opening Room 204 as a silent study room from 3 to 8 p.m., at no extra cost."</span></div>
+  <div class="card"><b>C.</b> <span class="quote">"Education is the most important thing in the world today. Since the beginning of history, people have always wanted to learn and to study."</span></div>
+  <div class="do"><b>Your task:</b> Rank the openings alone (1 = strongest). Then compare with a partner.</div>
+  <div class="grid3">
+    <div><label for="rankA">Opening A</label><select id="rankA" data-label="Rank of opening A"><option></option><option>1</option><option>2</option><option>3</option></select></div>
+    <div><label for="rankB">Opening B</label><select id="rankB" data-label="Rank of opening B"><option></option><option>1</option><option>2</option><option>3</option></select></div>
+    <div><label for="rankC">Opening C</label><select id="rankC" data-label="Rank of opening C"><option></option><option>1</option><option>2</option><option>3</option></select></div>
+  </div>
+  <label for="whyRank">Why is your number 1 the strongest? <span class="hint">(2–3 sentences)</span></label>
+  <textarea id="whyRank" data-label="Why my number 1 is the strongest"></textarea>
+  <details><summary>Check after class discussion</summary>
+    <p><b>B</b> is the strongest. It states the problem, gives evidence (42 of 60 students), offers a specific solution (Room 204, 3–8 p.m.) and shows a benefit (no extra cost). <b>A</b> has a clear purpose but is vague. <b>C</b> is too general.</p>
+  </details>
+</section>
+
+<section class="part">
+  <div class="ph"><span class="num">2</span><h2>Proposal or report?</h2><span class="time">20 min</span></div>
+  <div class="grid2">
+    <div class="card"><b>Proposal</b> = persuade the reader to approve an action.<br>Main question: "What should we do?"<br>Ends with: a call to action.</div>
+    <div class="card"><b>Report</b> = inform the reader about facts and findings.<br>Main question: "What did we find?"<br>Ends with: conclusions and recommendations.</div>
+  </div>
+  <div class="do"><b>Your task:</b> Is each document a proposal (P) or a report (R)?</div>
+  <table id="genreQuiz">
+    <thead><tr><th>Document</th><th>P or R?</th></tr></thead>
+    <tbody>
+      <tr data-answer="P"><td>A request to buy new laptops for the team</td><td class="choice"></td></tr>
+      <tr data-answer="R"><td>Results of a customer satisfaction survey</td><td class="choice"></td></tr>
+      <tr data-answer="P"><td>A plan to start a mentoring program</td><td class="choice"></td></tr>
+      <tr data-answer="R"><td>A summary of last month's sales</td><td class="choice"></td></tr>
+      <tr data-answer="P"><td>A suggestion to change office hours</td><td class="choice"></td></tr>
+    </tbody>
+  </table>
+  <button type="button" onclick="checkQuiz('genreQuiz')">Check my answers</button>
+
+  <h3>Persuasive evidence</h3>
+  <p>Four types: <b>numbers &amp; data</b>, <b>real examples</b>, <b>trusted sources</b>, <b>comparisons</b>.</p>
+  <label for="evidenceEx">Write one example of evidence for the study-room proposal. <span class="hint">Which type is it?</span></label>
+  <textarea id="evidenceEx" data-label="My evidence example"></textarea>
+</section>
+
+<section class="part">
+  <div class="ph"><span class="num">3</span><h2>Language bank</h2><span class="time">5 min</span></div>
+  <div class="do"><b>Your task:</b> Choose 2 phrases you will use in your team proposal today.</div>
+  <div class="grid3" id="phrases">
+    <div><b>To open</b>
+      <label class="opt"><input type="checkbox" id="ph1" data-label="Phrase: This proposal recommends …">This proposal recommends …</label>
+      <label class="opt"><input type="checkbox" id="ph2" data-label="Phrase: The purpose of this report is to …">The purpose of this report is to …</label></div>
+    <div><b>To give evidence</b>
+      <label class="opt"><input type="checkbox" id="ph3" data-label="Phrase: According to …">According to …</label>
+      <label class="opt"><input type="checkbox" id="ph4" data-label="Phrase: A survey of … showed that …">A survey of … showed that …</label>
+      <label class="opt"><input type="checkbox" id="ph5" data-label="Phrase: As a result, …">As a result, …</label></div>
+    <div><b>To close</b>
+      <label class="opt"><input type="checkbox" id="ph6" data-label="Phrase: I would appreciate your approval by …">I would appreciate your approval by …</label>
+      <label class="opt"><input type="checkbox" id="ph7" data-label="Phrase: We recommend that …">We recommend that …</label></div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="ph"><span class="num">4</span><h2>Team outline: workplace proposal</h2><span class="time">25 min</span></div>
+  <div class="do"><b>Your task:</b> In groups of 3, outline a proposal for your scenario card. Write 1–3 bullet points for each section. No full sentences yet. Your team's full outline goes in your shared Google Doc. Copy it here too.</div>
+  <h3>Workplace scenario cards</h3>
+  <p>Your teacher gives your team a card, or your team chooses one. <b>Click your card</b> to select it. You can use the scenario facts as evidence in your proposal.</p>
+  <div class="cards" id="cards"></div>
+  <div class="grid2">
+    <div><label for="scenario">Our scenario card</label><input type="text" id="scenario" data-label="Scenario card"></div>
+    <div><label for="role">My role</label>
+      <select id="role" data-label="My role"><option></option><option>Lead writer: types the outline</option><option>Evidence finder: finds facts, numbers and examples</option><option>Editor: checks structure, format and time</option></select></div>
+  </div>
+  <label for="o1">1. Problem <span class="hint">What is wrong? Who is affected?</span></label><textarea id="o1" data-label="Outline: Problem"></textarea>
+  <label for="o2">2. Proposed solution <span class="hint">What exactly do you want to do?</span></label><textarea id="o2" data-label="Outline: Proposed solution"></textarea>
+  <label for="o3">3. Evidence &amp; benefits <span class="hint">Why will it work?</span></label><textarea id="o3" data-label="Outline: Evidence and benefits"></textarea>
+  <label for="o4">4. Cost &amp; timeline <span class="hint">How much? When? Who does what?</span></label><textarea id="o4" data-label="Outline: Cost and timeline"></textarea>
+  <label for="o5">5. Call to action <span class="hint">What should the reader do, and by when?</span></label><textarea id="o5" data-label="Outline: Call to action"></textarea>
+</section>
+
+<section class="part">
+  <div class="ph"><span class="num">5</span><h2>AI-assisted drafting: expand, then revise</h2><span class="time">25 min</span></div>
+  <label for="aiSection">Which ONE section will you expand with AI?</label>
+  <select id="aiSection" data-label="Section expanded with AI"><option></option><option>Problem</option><option>Proposed solution</option><option>Evidence &amp; benefits</option><option>Cost &amp; timeline</option><option>Call to action</option></select>
+  <div class="prompt"><b>Prompt to copy</b>
+<pre id="promptExpand">Here is my team's outline for the [section name] section of a short workplace proposal:
+[paste your bullet points]
+
+Expand it into one paragraph of about 100 words. Use clear, professional English. Do NOT add any facts, numbers or sources that are not in my outline.</pre>
+    <button type="button" class="alt" onclick="copyText('promptExpand', this)">Copy prompt</button>
+  </div>
+  <label for="aiOriginal">Paste the AI text here (do not change it) <span class="hint">Keep this for your process log</span></label>
+  <textarea id="aiOriginal" data-label="Original AI text"></textarea>
+
+  <h3>Team revision checklist</h3>
+  <div class="grid2">
+    <label class="opt"><input type="checkbox" id="c1" data-label="Checked: Facts"><span><b>Facts:</b> all facts and numbers are real. We deleted anything invented.</span></label>
+    <label class="opt"><input type="checkbox" id="c2" data-label="Checked: Fit"><span><b>Fit:</b> it matches our outline and scenario.</span></label>
+    <label class="opt"><input type="checkbox" id="c3" data-label="Checked: Filler"><span><b>Filler:</b> we cut empty phrases.</span></label>
+    <label class="opt"><input type="checkbox" id="c4" data-label="Checked: Voice"><span><b>Voice:</b> it sounds like our team.</span></label>
+    <label class="opt"><input type="checkbox" id="c5" data-label="Checked: Clarity"><span><b>Clarity:</b> each of us can explain every sentence.</span></label>
+    <label class="opt"><input type="checkbox" id="c6" data-label="Checked: Format"><span><b>Format:</b> short paragraph, clear heading, professional tone.</span></label>
+  </div>
+  <label for="aiRevised">Our revised paragraph</label>
+  <textarea id="aiRevised" class="big" data-label="Our revised paragraph" style="min-height:9rem"></textarea>
+  <label for="aiChange">What did we change, and why? <span class="hint">(1 sentence)</span></label>
+  <textarea id="aiChange" data-label="What we changed and why" style="min-height:3.5rem"></textarea>
+</section>
+
+<section class="part">
+  <div class="ph"><span class="num">6</span><h2>AI content ethics review</h2><span class="time">10 min</span></div>
+  <div class="grid2">
+    <div class="card"><b>AI-assisted revision (A)</b><br>The ideas, structure and most words are yours. AI suggests grammar, words or clarity changes. You decide.</div>
+    <div class="card"><b>AI-generated content (G)</b><br>AI creates the ideas, sentences or whole sections. You copy, paste or only lightly edit.</div>
+  </div>
+  <div class="do"><b>Your task:</b> In pairs, label each one A (assisted) or G (generated).</div>
+  <table id="sortQuiz">
+    <thead><tr><th>What the student did</th><th>A or G?</th></tr></thead>
+    <tbody>
+      <tr data-answer="A"><td>Asked AI to correct the grammar in my paragraph</td><td class="choice"></td></tr>
+      <tr data-answer="G"><td>Asked AI to write my introduction, then changed two words</td><td class="choice"></td></tr>
+      <tr data-answer="A"><td>Asked AI for 3 feedback questions about my evidence</td><td class="choice"></td></tr>
+      <tr data-answer="G"><td>Asked AI to expand my outline into a full section</td><td class="choice"></td></tr>
+      <tr data-answer="A"><td>Asked AI for synonyms for "important"</td><td class="choice"></td></tr>
+      <tr data-answer="?"><td>Asked AI for title ideas, then chose one</td><td class="choice"></td></tr>
+    </tbody>
+  </table>
+  <button type="button" onclick="checkQuiz('sortQuiz')">Check my answers</button>
+
+  <h3>Team AI use statement</h3>
+  <div class="card">Template: I used <span class="slot">[AI tool]</span> to <span class="slot">[task]</span> in <span class="slot">[section]</span>. I <span class="slot">[kept / changed / rejected]</span> its suggestions by <span class="slot">[how]</span>. All final decisions are my own.</div>
+  <label for="teamStatement">Our statement <span class="hint">Also add it to the end of your team's Google Doc</span></label>
+  <textarea id="teamStatement" data-label="Team AI use statement"></textarea>
+</section>
+
+<!-- ═════════════ LESSON 2 ═════════════ -->
+<div class="lesson" id="l2">Lesson 2: Write, share, revise</div>
+
+<section class="part">
+  <div class="ph"><span class="num">7</span><h2>Recap: three quick questions</h2><span class="time">5 min</span></div>
+  <label for="r1">1. A proposal asks the reader to ______. A report tells the reader ______.</label><input type="text" id="r1" data-label="Recap 1">
+  <label for="r2">2. Name two types of persuasive evidence.</label><input type="text" id="r2" data-label="Recap 2">
+  <label for="r3">3. You ask AI to fix the grammar in your paragraph. Assisted or generated?</label><input type="text" id="r3" data-label="Recap 3">
+</section>
+
+<section class="part">
+  <div class="ph"><span class="num">8</span><h2>Writing workshop #7: draft for a real need</h2><span class="time">35 min</span></div>
+  <div class="do"><b>Rule:</b> Write this draft yourself, with no AI. You will use AI later, for feedback only.</div>
+  <div class="grid2">
+    <div><label>I am writing a …</label>
+      <label class="opt"><input type="radio" name="genre" id="gP" data-label="Genre: proposal">Proposal</label>
+      <label class="opt"><input type="radio" name="genre" id="gR" data-label="Genre: report">Short report</label></div>
+    <div><label for="need">The real need <span class="hint">e.g. longer library hours</span></label><input type="text" id="need" data-label="Real need"></div>
+  </div>
+  <h3>Plan · 5 min</h3>
+  <label for="plan">5-line outline <span class="hint">One line for each section</span></label>
+  <textarea id="plan" data-label="5-line outline" style="min-height:7rem"></textarea>
+  <h3>Write · 25 min</h3>
+  <label for="draft">My draft <span class="hint">Start with: To / From / Date / Subject. Use a heading for each section.</span></label>
+  <textarea id="draft" class="big" data-label="Workshop #7 draft" data-count="countDraft"></textarea>
+  <div class="count" id="countDraft"></div>
+  <h3>Check · 5 min: success criteria</h3>
+  <div class="grid2">
+    <label class="opt"><input type="checkbox" id="s1" data-label="Criteria: memo header">Memo header: To, From, Date, Subject</label>
+    <label class="opt"><input type="checkbox" id="s2" data-label="Criteria: clear purpose">Problem or purpose in the first 2 sentences</label>
+    <label class="opt"><input type="checkbox" id="s3" data-label="Criteria: real evidence">At least 2 pieces of real evidence</label>
+    <label class="opt"><input type="checkbox" id="s4" data-label="Criteria: headings">One heading for each section</label>
+    <label class="opt"><input type="checkbox" id="s5" data-label="Criteria: strong ending">Clear call to action or recommendation</label>
+    <label class="opt"><input type="checkbox" id="s6" data-label="Criteria: length">About 350 words (315 to 385)</label>
+  </div>
+</section>
+
+<section class="part">
+  <div class="ph"><span class="num">9</span><h2>Gallery walk: feedback for 3 classmates</h2><span class="time">25 min</span></div>
+  <div class="do"><b>Your task:</b> Read 3 drafts (about 7 minutes each). Write one feedback card for each. Be kind, specific and helpful. Write your feedback on the paper cards next to each draft, and copy it here.</div>
+  <div class="card"><b>Star:</b> one thing that works well. <span class="quote">"Your evidence about … is convincing."</span><br>
+  <b>Question:</b> one thing that is unclear. <span class="quote">"I'm not sure what … means."</span><br>
+  <b>Suggestion:</b> one specific change. <span class="quote">"You could add a number to show …"</span></div>
+  <div id="gallery"></div>
+</section>
+
+<section class="part">
+  <div class="ph"><span class="num">10</span><h2>Revision time: peer and AI feedback</h2><span class="time">25 min</span></div>
+  <label for="peerFb">1. Feedback I received from classmates <span class="hint">The most useful ideas from my 3 cards</span></label>
+  <textarea id="peerFb" data-label="Feedback I received"></textarea>
+  <div class="prompt"><b>2. Prompt to copy: feedback, not a rewrite!</b>
+<pre id="promptFeedback">Do NOT rewrite my text. Read my proposal below and give me 3 short comments:
+1. Where is my evidence weak?
+2. Which sentence is unclear?
+3. Is my call to action clear?
+
+[paste your draft]</pre>
+    <button type="button" class="alt" onclick="copyText('promptFeedback', this, true)">Copy prompt + my draft</button>
+  </div>
+  <label for="aiFb">AI feedback <span class="hint">Paste the AI's answer here</span></label>
+  <textarea id="aiFb" data-label="AI feedback"></textarea>
+  <label for="changes">3. My top 2–3 changes</label>
+  <textarea id="changes" data-label="My top 2-3 changes"></textarea>
+  <label for="revised">My revised draft <button type="button" class="ghost" onclick="copyDraft()" style="margin-left:.5rem">Copy my draft here first</button></label>
+  <textarea id="revised" class="big" data-label="Revised draft" data-count="countRevised"></textarea>
+  <div class="count" id="countRevised"></div>
+</section>
+
+<section class="part">
+  <div class="ph"><span class="num">11</span><h2>My AI use statement</h2><span class="time">5 min</span></div>
+  <div class="card">Template: I used <span class="slot">[AI tool]</span> to <span class="slot">[task]</span> in <span class="slot">[section]</span>. I <span class="slot">[kept / changed / rejected]</span> its suggestions by <span class="slot">[how]</span>. All final decisions are my own.<br><br>No AI at all? Write: "I did not use AI for this draft."</div>
+  <label for="myStatement">My statement</label>
+  <textarea id="myStatement" data-label="My AI use statement"></textarea>
+</section>
+
+<section class="part">
+  <div class="ph"><span class="num">12</span><h2>Wrap-up</h2><span class="time">5 min</span></div>
+  <label for="journal">Journal: Today you used AI in two ways: to expand text and to give feedback. Which one helped your learning more? Why? <span class="hint">(5–7 sentences)</span></label>
+  <textarea id="journal" data-label="Journal" style="min-height:9rem" data-count="countJournal"></textarea>
+  <div class="count" id="countJournal"></div>
+  <h3>A6 briefing: write the details from your teacher</h3>
+  <div class="grid2">
+    <div><label for="a6task">Task</label><input type="text" id="a6task" data-label="A6 task"></div>
+    <div><label for="a6len">Length</label><input type="text" id="a6len" data-label="A6 length"></div>
+    <div><label for="a6due">Due date</label><input type="text" id="a6due" data-label="A6 due date"></div>
+    <div><label for="a6sub">Submit to</label><input type="text" id="a6sub" data-label="A6 submit to"></div>
+  </div>
+</section>
+
+<div id="save" class="lesson">Save &amp; submit</div>
+<p>Your answers stay in <b>this browser on this device</b> only. Before you leave, download or print your worksheet.</p>
+<div class="bar">
+  <button type="button" onclick="download()">Download my answers (.txt)</button>
+  <button type="button" class="alt" onclick="window.print()">Print / Save as PDF</button>
+  <button type="button" class="ghost" onclick="copyAll(this)">Copy all answers</button>
+  <button type="button" class="ghost" onclick="clearAll()">Clear everything</button>
+</div>
+</main>
+<footer>Week 10 · Proposals &amp; Reports · Expository Writing with AI</footer>
+
+<script>
+const KEY = "week10-worksheet-v1";
+
+// Workplace scenario cards
+const CARDS = [
+  { t: "Hybrid Fridays", s: "Your team of 12 wants to work from home on Fridays.", r: "Department manager",
+    f: ["The average commute is 55 minutes each way.", "9 of 12 team members support the idea.", "Two other teams in the company already work from home on Fridays."] },
+  { t: "Reusable cups", s: "Your office café uses 500 paper cups every week.", r: "Office manager",
+    f: ["One paper cup costs $0.15.", "A reusable cup with the company logo costs $4.", "In a survey, 70% of staff said they would bring their own cup."] },
+  { t: "Buddy program", s: "New international staff feel lost in their first month.", r: "HR director",
+    f: ["Last year, 5 of 8 new international staff left within 12 months.", "Exit surveys often mention \"feeling alone\".", "A buddy needs about 1 hour a week for the first 2 months."] },
+  { t: "Meeting-free mornings", s: "Your team has too many meetings to finish its work.", r: "Team leader",
+    f: ["Staff spend an average of 14 hours a week in meetings.", "60% of meetings start before 12 p.m.", "In a survey, 75% of staff asked for more time to focus."] },
+  { t: "A quiet work room", s: "The open-plan office is too noisy for focused work.", r: "Facilities manager",
+    f: ["Noise complaints went up 40% this year.", "Room 3B is used for storage, and it is almost empty.", "Desks, chairs and lamps for the room cost about $1,200."] },
+  { t: "Paperless invoices", s: "The finance team still prints and posts all its invoices.", r: "Finance director",
+    f: ["The team prints about 2,000 pages a month.", "Printing and postage cost about $650 a month.", "Posted invoices take 5 days to arrive. Email invoices arrive at once."] },
+  { t: "Language classes for staff", s: "Many customers call the help line in other languages.", r: "Customer service manager",
+    f: ["30% of callers prefer Spanish or Mandarin.", "An online language course costs $25 a month per person.", "6 staff members want to take a course."] },
+  { t: "Lunch-and-learn sessions", s: "Staff want more training, but there is no training budget this year.", r: "Training manager",
+    f: ["20 staff members have a skill they could teach.", "Lunch for 15 people costs about $120.", "Each session would take 45 minutes, once a month."] },
+];
+document.getElementById("cards").innerHTML = CARDS.map((c, i) => `
+  <button type="button" class="sc" data-title="${c.t}" aria-pressed="false" onclick="pickCard(this)">
+    <span class="t"><span class="n">${i + 1}</span>${c.t}<span class="pick"></span></span>
+    <p><b>Situation:</b> ${c.s}</p>
+    <p class="rd"><b>Your reader:</b> ${c.r}</p>
+    <b>Scenario facts</b> <span class="rd">(use these as evidence)</span>
+    <ul>${c.f.map(x => `<li>${x}</li>`).join("")}</ul>
+  </button>`).join("");
+function markCard() {
+  const v = document.getElementById("scenario").value.trim().toLowerCase();
+  document.querySelectorAll(".sc").forEach((b, i) => {
+    const on = !!v && (v === b.dataset.title.toLowerCase() || v.startsWith((i + 1) + ". " ) || v.includes(b.dataset.title.toLowerCase()));
+    b.classList.toggle("sel", on); b.setAttribute("aria-pressed", on); b.querySelector(".pick").textContent = on ? "✓ Our card" : "";
+  });
+}
+function pickCard(btn) {
+  const i = [...document.querySelectorAll(".sc")].indexOf(btn), c = CARDS[i], inp = document.getElementById("scenario");
+  inp.value = `${i + 1}. ${c.t}: ${c.s} (Reader: ${c.r})`;
+  save(); markCard();
+}
+document.getElementById("scenario").addEventListener("input", markCard);
+
+// Build quiz radio buttons
+document.querySelectorAll("#genreQuiz tbody tr, #sortQuiz tbody tr").forEach(tr => {
+  const i = tr.sectionRowIndex, quiz = tr.closest("table").id, opts = quiz === "genreQuiz" ? ["P", "R"] : ["A", "G"];
+  const name = quiz + "_" + i, td = tr.querySelector(".choice"), q = tr.cells[0].textContent;
+  td.innerHTML = opts.map(o => `<label><input type="radio" name="${name}" id="${name}_${o}" value="${o}" data-label="${quiz === "genreQuiz" ? "P/R" : "A/G"}: ${q} = ${o}">${o}</label>`).join("") + '<span class="res"></span>';
+});
+
+// Gallery walk cards
+document.getElementById("gallery").innerHTML = [1, 2, 3].map(n => `
+  <h3>Classmate ${n}</h3>
+  <label for="g${n}n">Name</label><input type="text" id="g${n}n" data-label="Gallery ${n}: classmate">
+  <div class="grid3">
+    <div><label for="g${n}s">Star</label><textarea id="g${n}s" data-label="Gallery ${n}: star"></textarea></div>
+    <div><label for="g${n}q">Question</label><textarea id="g${n}q" data-label="Gallery ${n}: question"></textarea></div>
+    <div><label for="g${n}g">Suggestion</label><textarea id="g${n}g" data-label="Gallery ${n}: suggestion"></textarea></div>
+  </div>`).join("");
+
+const fields = () => [...document.querySelectorAll("[data-label]")];
+
+// Save / load
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+let data = load(), t;
+fields().forEach(el => {
+  if (el.id in data) { if (el.type === "checkbox" || el.type === "radio") el.checked = data[el.id]; else el.value = data[el.id]; }
+  el.addEventListener("input", save); el.addEventListener("change", save);
+});
+function save() {
+  fields().forEach(el => data[el.id] = (el.type === "checkbox" || el.type === "radio") ? el.checked : el.value);
+  try { localStorage.setItem(KEY, JSON.stringify(data)); flash("✓ Saved"); } catch (e) { flash("Not saved: please download your answers"); }
+  counts();
+}
+function flash(m) { const s = document.getElementById("saved"); s.textContent = m; clearTimeout(t); t = setTimeout(() => s.textContent = "", 1800); }
+
+// Word / sentence counters
+const words = s => (s.trim().match(/\S+/g) || []).length;
+function counts() {
+  document.querySelectorAll("[data-count]").forEach(el => {
+    const out = document.getElementById(el.dataset.count), w = words(el.value);
+    if (el.id === "journal") { const s = (el.value.match(/[.!?]+(\s|$)/g) || []).length; out.textContent = `${s} sentences (aim: 5–7)`; out.className = "count " + (s >= 5 && s <= 7 ? "ok" : ""); return; }
+    const ok = w >= 315 && w <= 385;
+    out.textContent = `${w} words · target about 350 (315 to 385)` + (ok ? " ✓" : w > 385 ? " · too long" : "");
+    out.className = "count " + (ok ? "ok" : w > 385 ? "no" : "");
+  });
+}
+counts();
+markCard();
+
+// Quizzes
+function checkQuiz(id) {
+  document.querySelectorAll("#" + id + " tbody tr").forEach(tr => {
+    const pick = tr.querySelector("input:checked"), res = tr.querySelector(".res"), a = tr.dataset.answer;
+    if (a === "?") { res.textContent = "Grey area: discuss!"; res.className = "res ok"; return; }
+    if (!pick) { res.textContent = "?"; res.className = "res"; return; }
+    res.textContent = pick.value === a ? "✓" : "✗ " + a; res.className = "res " + (pick.value === a ? "ok" : "no");
+  });
+}
+
+// Copy helpers
+function copyText(id, btn, withDraft) {
+  let txt = document.getElementById(id).textContent;
+  if (withDraft) { const d = document.getElementById("draft").value.trim(); if (d) txt = txt.replace("[paste your draft]", d); }
+  navigator.clipboard.writeText(txt).then(() => { const o = btn.textContent; btn.textContent = "Copied!"; setTimeout(() => btn.textContent = o, 1500); });
+}
+function copyDraft() {
+  const r = document.getElementById("revised");
+  if (r.value.trim() && !confirmReplace()) return;
+  r.value = document.getElementById("draft").value; save();
+}
+function confirmReplace() { return window.confirm ? confirm("Replace the text in your revised draft?") : true; }
+
+// Export
+function asText() {
+  const name = document.getElementById("name").value || "Student";
+  let out = `WEEK 10 WORKSHEET: PROPOSALS & REPORTS\n${name}\n${new Date().toLocaleDateString()}\n`;
+  let section = "";
+  fields().forEach(el => {
+    if (el.id === "name") return;
+    const part = el.closest("section.part")?.querySelector("h2")?.textContent || "";
+    const isBox = el.type === "checkbox" || el.type === "radio";
+    if (isBox ? !el.checked : !el.value.trim()) return;
+    if (part !== section) { section = part; if (part) out += `\n=== ${part.toUpperCase()} ===\n`; }
+    out += isBox ? `[x] ${el.dataset.label}\n` : `${el.dataset.label}:\n${el.value.trim()}\n\n`;
+  });
+  return out;
+}
+function download() {
+  const name = (document.getElementById("name").value || "student").replace(/[^\p{L}\p{N} _-]/gu, "").trim().replace(/\s+/g, "_");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([asText()], { type: "text/plain" }));
+  a.download = `Week10_Worksheet_${name}.txt`; a.click();
+}
+function copyAll(btn) { navigator.clipboard.writeText(asText()).then(() => { const o = btn.textContent; btn.textContent = "Copied!"; setTimeout(() => btn.textContent = o, 1500); }); }
+function clearAll() {
+  if (window.confirm && !confirm("Delete ALL your answers? This cannot be undone.")) return;
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  data = {}; fields().forEach(el => { if (el.type === "checkbox" || el.type === "radio") el.checked = false; else el.value = el.id === "logTask" ? "Workshop #7" : ""; });
+  document.querySelectorAll(".res").forEach(r => r.textContent = ""); counts(); markCard();
+}
+</script>
+</body>
+</html>
